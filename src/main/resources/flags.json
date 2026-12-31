@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flagd.dev/schema/v0/flags.json",
+  "flags": {
+    "free-shipping": {
+      "state": "ENABLED",
+      "variants": { "on": true, "off": false },
+      "defaultVariant": "off"
+    },
+    "discount-percent": {
+      "state": "ENABLED",
+      "variants": { "none": 0, "gold": 10 },
+      "defaultVariant": "none",
+      "targeting": {
+        "if": [{ "==": [{ "var": "plan" }, "gold"] }, "gold", "none"]
+      }
+    },
+    "checkout-flow": {
+      "state": "ENABLED",
+      "variants": { "classic": "classic", "one-page": "one-page" },
+      "defaultVariant": "classic",
+      "targeting": {
+        "fractional": [
+          ["one-page", 20],
+          ["classic", 80]
+        ]
+      }
+    }
+  }
+}
