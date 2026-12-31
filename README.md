@@ -9,7 +9,7 @@ A small checkout API that uses feature flags through the OpenFeature SDK, backed
 | flagd | 0.20.0 |
 | Java | 25 |
 
-Read [ARTICLE.md](ARTICLE.md) for a full walkthrough.
+Read the [full walkthrough on Medium](https://medium.com/@vinodjagwani/controlling-feature-rollouts-in-quarkus-with-openfeature-7ea98a4abf36).
 
 ## Flags
 
@@ -27,7 +27,7 @@ They are defined in [flags.json](src/main/resources/flags.json) and read only in
 Dev mode needs Docker running. flagd starts automatically.
 
 ```shell
-./mvnw quarkus:dev
+mvn quarkus:dev
 curl "http://localhost:8080/checkout/alice?plan=gold&subtotal=100"
 ```
 
@@ -38,7 +38,5 @@ The Dev UI is at <http://localhost:8080/q/dev-ui>.
 Tests do not need Docker.
 
 ```shell
-./mvnw test
+mvn test
 ```
-
-On Windows, use `mvnw.cmd` instead of `./mvnw`.
