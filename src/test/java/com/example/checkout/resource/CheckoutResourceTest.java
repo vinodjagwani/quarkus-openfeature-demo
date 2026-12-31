@@ -86,6 +86,31 @@ class CheckoutResourceTest {
     }
 
     @Test
+    @DisplayName("Subtotal below one cent is rejected instead of rounding to zero")
+    void testSubtotalBelowMinimum() {
+        requestQuote(STANDARD_PLAN, "0.001").statusCode(400);
+    }
+
+    @Test
+    @DisplayName("Subtotal above the maximum is rejected")
+    void testSubtotalAboveMaximum() {
+        requestQuote(STANDARD_PLAN, "1000000.01").statusCode(400);
+    }
+
+    @Test
+    @DisplayName("Subtotal with a huge exponent is rejected")
+    void testSubtotalHugeExponent() {
+        requestQuote(STANDARD_PLAN, "1e100000").statusCode(400);
+    }
+
+    @Test
+    @DisplayName("Smallest and largest allowed subtotals are accepted")
+    void testSubtotalLimits() {
+        requestQuote(STANDARD_PLAN, "0.01").statusCode(200);
+        requestQuote(STANDARD_PLAN, "1000000").statusCode(200);
+    }
+
+    @Test
     @DisplayName("Missing subtotal is rejected")
     void testMissingSubtotal() {
         given().when().get("/checkout/alice").then().statusCode(400);
